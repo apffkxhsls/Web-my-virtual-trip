@@ -275,6 +275,10 @@ function makeAttractionCard(attraction) {
     card.querySelector(".country").innerText = attraction.location;
     card.querySelector("p").innerText = attraction.nameEn;
 
+    card.querySelector("a").addEventListener("click", function () {
+        sessionStorage.setItem("selectedPlaceId", attraction.id);
+    });
+
     let button = card.querySelector("button");
     button.value = attraction.id;
     button.addEventListener("click", removeFavoriteAttraction);

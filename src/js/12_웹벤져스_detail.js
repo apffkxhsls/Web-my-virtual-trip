@@ -311,6 +311,22 @@ function showCity(city) {
     document.getElementById("city-detail").style.display = "block";
 }
 
+function openSelectedPlace(places) {
+    const placeId = sessionStorage.getItem("selectedPlaceId");
+
+    if (placeId === null) {
+        return;
+    }
+
+    sessionStorage.removeItem("selectedPlaceId");
+
+    for (let i = 0; i < places.length; i++) {
+        if (places[i].id === placeId) {
+            openPlaceModal(places[i]);
+        }
+    }
+}
+
 function loadCity() {
     const params = new URLSearchParams(window.location.search);
     let city = params.get("city");
@@ -337,6 +353,7 @@ function loadCity() {
         .then(function (data) {
             if (data !== null) {
                 showCity(data);
+                openSelectedPlace(data.places);
             }
         })
         .catch(showCityLoadError);
