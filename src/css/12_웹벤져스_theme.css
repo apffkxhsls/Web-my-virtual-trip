@@ -87,8 +87,12 @@ main h2 {
     object-fit: contain;
 }
 
-.theme-item:hover,
-.selected {
+.theme-item:hover {
+    border-color: #8DC5AC;
+    background-color: #EAF5F0;
+}
+
+.theme-grid .selected {
     border-color: #337768;
     background-color: #C3E4D9;
 }
