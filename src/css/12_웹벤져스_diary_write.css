@@ -245,6 +245,10 @@
     flex-grow: 1;
 }
 
+.editor-day-note h2 {
+    margin-bottom: 10px;
+}
+
 #trip-places {
     margin-top: 22px;
 }
@@ -354,11 +358,12 @@
     align-content: flex-start;
     gap: 9px;
     margin-top: 16px;
+    padding-bottom: 8px;
 }
 
 .editor-trip-thumbnail, #add-photo {
-    width: 94px;
-    height: 94px;
+    width: 110px;
+    height: 110px;
 }
 
 .editor-trip-thumbnail {
@@ -403,6 +408,14 @@
 
 #add-photo {
     border-color: #d8d6d1;
+}
+
+#choose-cover, #add-photo {
+    color: #337768;
+}
+
+#choose-cover:hover, #add-photo:hover {
+    color: #24594f;
 }
 
 #editor-message { margin: 14px 0; color: #24594f; font-size: 13px; }

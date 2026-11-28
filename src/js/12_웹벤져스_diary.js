@@ -223,8 +223,8 @@ function setupDiaryBanner(records) {
     if (bannerRecords.length === 1) {
         previousButton.style.display = "none";
         nextButton.style.display = "none";
-        sideImages[0].parentElement.style.visibility = "hidden";
-        sideImages[1].parentElement.style.visibility = "hidden";
+        sideImages[0].parentNode.style.visibility = "hidden";
+        sideImages[1].parentNode.style.visibility = "hidden";
     }
     showBanner(currentIndex);
 }
@@ -232,6 +232,7 @@ function setupDiaryBanner(records) {
 function setupCapturedMoments(records) {
     const gallery = document.getElementById("moment-photos");
     const more = document.querySelector(".moments-more");
+    const moreLink = more.querySelector("a");
     const photos = [];
     const shownPaths = {};
     for (let i = records.length - 1; i >= 0; i--) {
@@ -246,6 +247,29 @@ function setupCapturedMoments(records) {
                 photos.push({src: src, alt: record.title + " 여행 사진"});
                 shownPaths[src] = true;
             }
+        }
+    }
+
+    const projectPhotos = [
+        "12_diary_image.webp",
+        "12_festival.jpg",
+        "12_fushimi-inari.jpg",
+        "12_fushimi-inari-fox.png",
+        "12_fushimi-inari-torii.jpg",
+        "12_hero_background.jpg",
+        "12_stay.jpg",
+        "12_stay-banner.jpg",
+        "12_theme-activity.jpg",
+        "12_theme-food.jpg",
+        "12_theme-history.jpg",
+        "12_theme-nature.jpg",
+        "12_theme-resort.jpg",
+        "12_theme-shanghai.jpg",
+    ];
+    for (let i = 0; i < projectPhotos.length; i++) {
+        const src = "../res/images/" + projectPhotos[i];
+        if (!shownPaths[src]) {
+            photos.push({src: src, alt: "여행 사진"});
         }
     }
 
@@ -295,21 +319,36 @@ function setupCapturedMoments(records) {
         }
         gallery.appendChild(batch);
         addPhotosToLightbox(batch.querySelectorAll("img"));
-        more.style.display = nextPhoto < photos.length ? "flex" : "none";
         return batch;
     }
 
-    more.querySelector("a").addEventListener("click", function (event) {
+    const firstBatch = showNextPhotos();
+    const initialPhotoCount = nextPhoto;
+    if (nextPhoto < photos.length) {
+        more.style.display = "flex";
+    }
+
+    const moreText = moreLink.querySelector("span");
+    const moreArrow = moreLink.querySelector("img");
+    moreLink.addEventListener("click", function (event) {
         event.preventDefault();
         if (nextPhoto < photos.length) {
             showNextPhotos().querySelector("img").focus();
+        } else {
+            while (gallery.lastChild !== firstBatch) {
+                gallery.removeChild(gallery.lastChild);
+            }
+            nextPhoto = initialPhotoCount;
         }
+        const hasMorePhotos = nextPhoto < photos.length;
+        moreText.innerText = hasMorePhotos ? "더보기" : "접기";
+        const arrowFile = hasMorePhotos ? "12_ic_chevron_down.svg" : "12_ic_chevron_up.svg";
+        moreArrow.setAttribute("src", "../res/icons/" + arrowFile);
     });
-    showNextPhotos();
 }
 
 const storyList = document.querySelector(".story-list");
-const addCard = document.querySelector(".add-story").parentElement;
+const addCard = document.querySelector(".add-story").parentNode;
 const newStoryLinks = document.querySelectorAll(".add-story, .write-button");
 for (let i = 0; i < newStoryLinks.length; i++) {
     newStoryLinks[i].addEventListener("click", function () {
@@ -317,13 +356,43 @@ for (let i = 0; i < newStoryLinks.length; i++) {
     });
 }
 
+function setupStoryList(records) {
+    const button = document.querySelector(".view-all");
+    const label = button.querySelector(".view-all-text");
+    const initialCount = 5;
+    let expanded = false;
+
+    function showStories() {
+        storyList.innerHTML = "";
+        for (let i = records.length - 1; i >= 0; i--) {
+            if (!expanded && records.length - 1 - i >= initialCount) {
+                break;
+            }
+            appendSavedStory(storyList, records[i]);
+        }
+        storyList.appendChild(addCard);
+        label.innerText = expanded ? "접기" : "전체보기";
+        button.setAttribute("aria-expanded", expanded);
+    }
+
+    if (records.length > initialCount) {
+        button.style.display = "flex";
+        button.addEventListener("click", function () {
+            expanded = !expanded;
+            showStories();
+            if (expanded) {
+                const firstRevealedCard = storyList.children[initialCount];
+                firstRevealedCard.querySelector(".story-link").focus();
+            }
+        });
+    }
+    showStories();
+}
+
 loadDiaryRecords(function (records) {
     setupDiaryBanner(records);
     setupCapturedMoments(records);
-    for (let i = records.length - 1; i >= 0; i--) {
-        appendSavedStory(storyList, records[i]);
-    }
-    storyList.appendChild(addCard);
+    setupStoryList(records);
 }, function () {
     setupDiaryBanner([]);
     const message = document.createElement("p");
