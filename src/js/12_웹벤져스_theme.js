@@ -95,7 +95,6 @@ for (let i = 0; i < bannerButtons.length; i++) {
             selected[j] = false;
         }
 
-        selected[i] = true;
         showThemes(true);
     });
 }

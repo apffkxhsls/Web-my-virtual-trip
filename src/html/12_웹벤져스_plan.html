@@ -213,8 +213,12 @@
                             </div>
                         </section>
 
+
                         <div class="save-area">
                             <p class="save-notice">계획을 저장하지 않고 다른 페이지로 이동하거나 다른 계획을 선택하면 입력한 내용이 사라질 수 있습니다.</p>
+                            <button type="button" class="view-plan-button" id="view-plan-button">
+                                계획 보기
+                            </button>
                             <button type="button" class="save-button" id="save-plan-button">
                                 계획 저장
                             </button>
@@ -229,6 +233,14 @@
 
             </div>
 
+        </div>
+        <div class="plan-modal" id="plan-modal">
+            <div class="plan-modal-box">
+                <button type="button" class="plan-modal-close" id="plan-modal-close">
+                    <img src="../res/icons/12_ic_close_white.svg" alt="닫기">
+                </button>
+                <div id="plan-modal-content"></div>
+            </div>
         </div>
     </main>
 

@@ -41,6 +41,7 @@ if (savedMyPlans !== null) {
 
 newPlanButton.addEventListener("click", function () {
     resetPlan();
+    showSelectedCard(null);
 });
 
 const scheduleDays = document.getElementById("schedule-days");
@@ -294,7 +295,9 @@ function showSelectedCard(card) {
         cards[i].classList.remove("selected-card");
     }
 
-    card.classList.add("selected-card");
+    if (card !== null) {
+        card.classList.add("selected-card");
+    }
 }
 
 function displayPlans() {
@@ -507,3 +510,128 @@ fetch("../data/12_웹벤져스_plan.json")
                 '<li class="saved-empty">여행 계획 정보를 불러오지 못했습니다. 새로고침해주세요.</li>';
         }
     });
+
+
+const planModal = document.getElementById("plan-modal");
+const planModalContent = document.getElementById("plan-modal-content");
+
+function getModalText(value) {
+    if (value === "") {
+        return "-";
+    }
+    return value;
+}
+
+function getModalCost(value) {
+    let cost = parseFloat(value);
+
+    if (value === "" || cost < 0) {
+        return 0;
+    }
+    return cost;
+}
+
+function showPlanModal(plan) {
+    planModalContent.innerHTML =
+        '<h2 class="modal-title"></h2>' +
+        '<p class="modal-summary"></p>' +
+        '<h3 class="modal-heading">여행 일정</h3>' +
+        '<table class="modal-table"><tbody></tbody></table>' +
+        '<h3 class="modal-heading">예상 지출</h3>' +
+        '<div class="modal-budget">' +
+        '<p class="modal-budget-text"></p>' +
+        '<div class="budget-bar"><div class="modal-budget-fill"></div></div>' +
+        '<p class="modal-budget-remain"></p>' +
+        '</div>' +
+        '<h3 class="modal-heading">체크리스트</h3>' +
+        '<p class="modal-check-count"></p>' +
+        '<ul class="modal-check-list"></ul>';
+
+    planModalContent.querySelector(".modal-title").innerText = getModalText(plan.title);
+    planModalContent.querySelector(".modal-summary").innerText =
+        getModalText(plan.region) + " · " + getModalText(plan.startDate) + " ~ " +
+        getModalText(plan.endDate) + " · " + getModalText(plan.travelers) + "명";
+
+    let tbody = planModalContent.querySelector("tbody");
+    for (let i = 0; i < plan.days.length; i++) {
+        let day = plan.days[i];
+
+        for (let j = 0; j < day.schedules.length; j++) {
+            let schedule = day.schedules[j];
+            let row = document.createElement("tr");
+            row.innerHTML = '<td class="modal-day"></td><td></td><td></td><td class="modal-memo"></td>';
+
+            let cells = row.querySelectorAll("td");
+            if (j === 0) {
+                cells[0].innerText = "DAY " + (i + 1) + "\n" + getModalText(day.date);
+            }
+            cells[1].innerText = getModalText(schedule.time);
+            cells[2].innerText = getModalText(schedule.place);
+            cells[3].innerText = getModalText(schedule.memo);
+            tbody.appendChild(row);
+        }
+    }
+    if (tbody.innerHTML === "") {
+        tbody.innerHTML = '<tr><td class="modal-memo">등록된 일정이 없습니다.</td></tr>';
+    }
+
+    let budget = getModalCost(plan.expense.budget);
+    let total = getModalCost(plan.expense.transport) + getModalCost(plan.expense.food) +
+        getModalCost(plan.expense.stay) + getModalCost(plan.expense.other);
+    let fill = planModalContent.querySelector(".modal-budget-fill");
+    let remain = planModalContent.querySelector(".modal-budget-remain");
+
+    if (budget === 0) {
+        planModalContent.querySelector(".modal-budget-text").innerText =
+            "예상 지출 " + total + "원 (목표 예산 미설정)";
+        fill.style.width = "0%";
+        remain.innerText = "";
+    } else {
+        let percent = Math.round(total / budget * 100);
+        planModalContent.querySelector(".modal-budget-text").innerText =
+            "예상 지출 " + total + "원 / 목표 예산 " + budget + "원 (" + percent + "%)";
+        fill.style.width = Math.min(percent, 100) + "%";
+
+        if (total > budget) {
+            fill.style.backgroundColor = "#D98C8C";
+            remain.innerText = "예산 초과 " + (total - budget) + "원";
+        } else {
+            remain.innerText = "남은 예산 " + (budget - total) + "원";
+        }
+    }
+
+    let done = 0;
+    let list = planModalContent.querySelector(".modal-check-list");
+    for (let i = 0; i < plan.checklist.length; i++) {
+        let li = document.createElement("li");
+        li.innerHTML = '<label><input type="checkbox" disabled><span></span></label>';
+        li.querySelector("span").innerText = plan.checklist[i].text;
+
+        if (plan.checklist[i].checked) {
+            done++;
+            li.querySelector("input").checked = true;
+            li.querySelector("span").setAttribute("class", "modal-checked");
+        }
+        list.appendChild(li);
+    }
+    planModalContent.querySelector(".modal-check-count").innerText =
+        done + " / " + plan.checklist.length + " 완료";
+
+    planModal.style.display = "flex";
+}
+
+function closePlanModal() {
+    planModal.style.display = "none";
+}
+
+document.getElementById("view-plan-button").addEventListener("click", function () {
+    showPlanModal(getPlanData());
+});
+
+document.getElementById("plan-modal-close").addEventListener("click", closePlanModal);
+
+planModal.addEventListener("click", function (event) {
+    if (event.target === planModal) {
+        closePlanModal();
+    }
+});

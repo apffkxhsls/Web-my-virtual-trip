@@ -148,8 +148,13 @@ main h2 {
     border: none;
     border-radius: 50%;
     background-color: rgba(255, 255, 255, 0.85);
-    color: #337768;
-    font-size: 20px;
+}
+
+.banner-arrow img {
+    display: block;
+    width: 9px;
+    height: 15px;
+    margin: 0 auto;
 }
 
 #banner-prev {
@@ -204,7 +209,13 @@ main h2 {
 }
 
 #nature {
+    position: relative;
     padding-top: 20px;
+}
+
+.section-link {
+    position: absolute;
+    top: -76px;
 }
 
 .category-title {
