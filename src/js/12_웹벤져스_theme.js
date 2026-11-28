@@ -8,11 +8,11 @@ for (let i = 0; i < themes.length; i++) {
 
     button.addEventListener("click", function () {
         selected[i] = !selected[i];
-        showThemes();
+        showThemes(false);
     });
 }
 
-function showThemes() {
+function showThemes(fromBanner) {
     let count = 0;
 
     for (let i = 0; i < themes.length; i++) {
@@ -35,6 +35,12 @@ function showThemes() {
             section.style.display = "block";
         } else {
             section.style.display = "none";
+        }
+
+        if (count > 0 && !fromBanner) {
+            section.style.paddingTop = "24px";
+        } else {
+            section.style.paddingTop = "";
         }
     }
 }
@@ -90,7 +96,7 @@ for (let i = 0; i < bannerButtons.length; i++) {
         }
 
         selected[i] = true;
-        showThemes();
+        showThemes(true);
     });
 }
 

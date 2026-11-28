@@ -185,6 +185,10 @@ main h2 {
     background-color: #9ACEB7;
 }
 
+.places-section .section-description {
+    font-size: 16px;
+}
+
 .places-section {
     border-top: 1px solid #EEEEEE;
     padding-top: 25px;
@@ -230,12 +234,12 @@ main h2 {
 }
 
 .category-title h3 {
-    font-size: 23px;
+    font-size: 24px;
     margin-bottom: 8px;
 }
 
 .category-title p {
-    font-size: 14px;
+    font-size: 15px;
     margin-bottom: 0;
 }
 
@@ -317,23 +321,20 @@ main h2 {
 }
 
 .place-info h3 {
-    font-size: 19px;
-    margin: 0 0 7px;
+    font-size: 20px;
+    margin: 0 0 2px;
 }
 
 .place-info .country {
     display: inline-block;
-    padding: 5px 9px;
-    margin-bottom: 12px;
-    background-color: #C3E4D9;
-    border-radius: 5px;
+    margin-bottom: 14px;
     color: #337768;
-    font-size: 12px;
+    font-size: 15px;
     font-weight: bold;
 }
 
 .place-info p {
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.6;
     margin-bottom: 0;
 }
