@@ -70,18 +70,32 @@
     color: #c62828;
 }
 
+#record-delete:hover, #record-delete:active {
+    background-color: #c62828;
+    color: #ffffff;
+}
+
 #record-edit, .record-days .record-day-current {
     border-color: #337768;
     background-color: #337768;
     color: #ffffff;
 }
 
+#record-edit:hover, #record-edit:active {
+    border-color: #24594f;
+    background-color: #24594f;
+}
+
 .record-card {
     margin-top: 24px;
     padding: 20px;
-    border: 1px solid #337768;
-    border-radius: 16px;
     background-color: #ffffff;
+    border: 1px solid #eeeeef;
+    border-radius: 16px;
+}
+
+.record-budget {
+    margin-top: 50px;
 }
 
 .record-card h3 {
@@ -89,6 +103,7 @@
 }
 
 .record-overview {
+    background-color: #f0f5f2;
     flex-wrap: wrap;
     gap: 24px;
 }
@@ -155,7 +170,7 @@
 
 .record-days {
     flex-wrap: wrap;
-    margin-top: 28px;
+    margin-top: 48px;
 }
 
 .record-day-cards {
@@ -207,6 +222,8 @@
 }
 
 .record-day-info img {
+    position: relative;
+    top: -1px;
     display: inline-block;
     width: 20px;
     height: 20px;
@@ -361,15 +378,30 @@
 }
 
 .photo-view-arrow {
-    padding: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
     border: 0;
     border-radius: 50%;
-    background-color: #eeefed;
+    background-color: #ffffff;
+    opacity: 0.85;
+}
+
+.photo-view-arrow:hover {
+    background-color: #ebebeb;
 }
 
 .photo-view-arrow img {
-    width: 14px;
-    height: 17px;
+    width: 10px;
+    height: 16px;
+    opacity: 0.7;
+}
+
+.photo-view-arrow:active img {
+    opacity: 1;
 }
 
 .photo-view-thumbnails {

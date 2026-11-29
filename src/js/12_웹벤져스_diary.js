@@ -55,6 +55,9 @@ function appendSavedStory(list, record) {
         info.appendChild(row);
     }
     body.appendChild(info);
+    const pressShade = document.createElement("span");
+    pressShade.setAttribute("class", "press-shade");
+    body.appendChild(pressShade);
     card.appendChild(body);
     list.appendChild(card);
 }
@@ -74,7 +77,8 @@ function setupDiaryBanner(records) {
     }
     const background = banner.querySelector(".banner-background");
     const track = banner.querySelector(".banner-track");
-    const centerImage = banner.querySelector(".feature-image");
+    let centerImage = banner.querySelector(".feature-image");
+    let nextImage = banner.querySelector(".slide-next");
     const sideImages = [banner.querySelector(".banner-side-prev img"), banner.querySelector(".banner-side-next img")];
     const bufferImages = [banner.querySelector(".banner-buffer-prev img"), banner.querySelector(".banner-buffer-next img")];
     const title = banner.querySelector(".feature-copy h1");
@@ -132,6 +136,13 @@ function setupDiaryBanner(records) {
     function updatePlayback(isPlaying) {
         playbackVersion++;
         playing = isPlaying;
+        if (!playing) {
+            nextImage.onload = null;
+            nextImage.onerror = null;
+            nextImage.ontransitionend = null;
+            nextImage.setAttribute("class", "feature-image slide-next");
+            nextImage.removeAttribute("src");
+        }
         playButton.setAttribute("class", playing ? "play-button is-playing" : "play-button");
         let label = "여행 추억 재생";
         if (playing) {
@@ -163,26 +174,82 @@ function setupDiaryBanner(records) {
         }, 600);
     }
 
-    function showSlide(record) {
-        centerImage.setAttribute("src", record.photos[photoIndex]);
-        centerImage.setAttribute("alt", record.title + " 사진 " + (photoIndex + 1));
+    function showSlide(record, index, finishPlayback) {
+        const version = playbackVersion;
+        const path = record.photos[index];
+        const description = record.title + " 사진 " + (index + 1);
+
+        function continuePlayback(delay) {
+            photoIndex = index;
+            if (finishPlayback) {
+                updatePlayback(false);
+            } else {
+                scheduleSlide(record, version, delay);
+            }
+        }
+
+        if (centerImage.getAttribute("src") === path) {
+            centerImage.setAttribute("alt", description);
+            continuePlayback(3000);
+            return;
+        }
+
+        const incomingImage = nextImage;
+        incomingImage.onload = function () {
+            if (version !== playbackVersion) {
+                return;
+            }
+            incomingImage.onload = null;
+            incomingImage.onerror = null;
+
+            function finishTransition() {
+                if (version !== playbackVersion) {
+                    return;
+                }
+                clearTimeout(fallbackTimer);
+                incomingImage.ontransitionend = null;
+                centerImage.setAttribute("class", "feature-image slide-next");
+                centerImage.setAttribute("alt", "");
+                incomingImage.setAttribute("class", "feature-image");
+                incomingImage.setAttribute("alt", description);
+                nextImage = centerImage;
+                centerImage = incomingImage;
+                continuePlayback(2500);
+            }
+
+            incomingImage.ontransitionend = function (event) {
+                if (event.propertyName === "opacity") {
+                    finishTransition();
+                }
+            };
+            // 전환 완료 이벤트가 발생하지 않는 경우에도 재생을 이어갑니다.
+            const fallbackTimer = setTimeout(finishTransition, 650);
+            incomingImage.setAttribute("class", "feature-image slide-next slide-visible");
+        };
+        incomingImage.onerror = function () {
+            if (version !== playbackVersion) {
+                return;
+            }
+            incomingImage.onload = null;
+            incomingImage.onerror = null;
+            continuePlayback(3000);
+        };
+        incomingImage.removeAttribute("src");
+        incomingImage.setAttribute("src", path);
     }
 
-    function scheduleSlide(record, version) {
+    function scheduleSlide(record, version, delay) {
         setTimeout(function () {
             if (version !== playbackVersion) {
                 return;
             }
-            photoIndex++;
-            if (photoIndex === record.photos.length) {
-                photoIndex = 0;
-                showSlide(record);
-                updatePlayback(false);
+            const nextIndex = photoIndex + 1;
+            if (nextIndex === record.photos.length) {
+                showSlide(record, 0, true);
                 return;
             }
-            showSlide(record);
-            scheduleSlide(record, version);
-        }, 3000);
+            showSlide(record, nextIndex, false);
+        }, delay);
     }
 
     playButton.addEventListener("click", function () {
@@ -191,14 +258,23 @@ function setupDiaryBanner(records) {
             updatePlayback(false);
             return;
         }
-        if (!paused) {
+        const record = bannerRecords[currentIndex];
+        const starting = !paused;
+        if (starting) {
             photoIndex = 0;
         }
         paused = false;
-        const record = bannerRecords[currentIndex];
         updatePlayback(true);
-        showSlide(record);
-        scheduleSlide(record, playbackVersion);
+        if (starting && record.photos.length > 1) {
+            const version = playbackVersion;
+            setTimeout(function () {
+                if (version === playbackVersion) {
+                    showSlide(record, 1, false);
+                }
+            }, 1000);
+        } else {
+            showSlide(record, photoIndex, false);
+        }
     });
 
     previousButton.addEventListener("click", function (event) {
@@ -271,11 +347,6 @@ function setupCapturedMoments(records) {
         if (!shownPaths[src]) {
             photos.push({src: src, alt: "여행 사진"});
         }
-    }
-
-    if (photos.length === 0) {
-        gallery.innerText = "저장된 여행 사진이 없습니다.";
-        return;
     }
 
     const addPhotosToLightbox = setupPhotoLightbox([], document.getElementById("moments-lightbox"));

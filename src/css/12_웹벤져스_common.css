@@ -34,8 +34,28 @@ body {
     font-size: 13px;
 }
 
-.ui-icon {
+.ui-icon,
+.detail-diary-page .ui-icon {
     object-fit: contain;
+}
+
+.press-shade {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    opacity: 0.08;
+    border-radius: 9px;
+    z-index: 1;
+}
+
+.card-link:active .press-shade,
+.more-button:active .press-shade,
+.story-link:active .press-shade {
+    display: block;
 }
 
 .photo-lightbox {

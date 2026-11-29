@@ -46,6 +46,14 @@
                 {
                     "src": "../res/images/12_theme-resort.jpg",
                     "alt": "바닷가 여행을 주제로 한 휴양지 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-nature.jpg",
+                    "alt": "폭포가 보이는 자연 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_stay-banner.jpg",
+                    "alt": "여행 풍경 예시 사진"
                 }
             ]
         },
@@ -66,6 +74,14 @@
                 {
                     "src": "../res/images/12_theme-resort.jpg",
                     "alt": "바닷가 여행을 주제로 한 휴양지 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-nature.jpg",
+                    "alt": "폭포가 보이는 자연 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_stay-banner.jpg",
+                    "alt": "여행 풍경 예시 사진"
                 }
             ]
         },
@@ -86,6 +102,14 @@
                 {
                     "src": "../res/images/12_theme-resort.jpg",
                     "alt": "바닷가 여행을 주제로 한 휴양지 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-nature.jpg",
+                    "alt": "폭포가 보이는 자연 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_stay-banner.jpg",
+                    "alt": "여행 풍경 예시 사진"
                 }
             ]
         },
@@ -106,6 +130,14 @@
                 {
                     "src": "../res/images/12_theme-resort.jpg",
                     "alt": "바닷가 여행을 주제로 한 휴양지 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-nature.jpg",
+                    "alt": "폭포가 보이는 자연 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_stay-banner.jpg",
+                    "alt": "여행 풍경 예시 사진"
                 }
             ]
         },
@@ -126,6 +158,14 @@
                 {
                     "src": "../res/images/12_theme-resort.jpg",
                     "alt": "바닷가 여행을 주제로 한 휴양지 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-nature.jpg",
+                    "alt": "폭포가 보이는 자연 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_stay-banner.jpg",
+                    "alt": "여행 풍경 예시 사진"
                 }
             ]
         },
@@ -146,6 +186,14 @@
                 {
                     "src": "../res/images/12_theme-resort.jpg",
                     "alt": "바닷가 여행을 주제로 한 휴양지 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-nature.jpg",
+                    "alt": "폭포가 보이는 자연 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_stay-banner.jpg",
+                    "alt": "여행 풍경 예시 사진"
                 }
             ]
         },
@@ -166,6 +214,14 @@
                 {
                     "src": "../res/images/12_theme-resort.jpg",
                     "alt": "바닷가 여행을 주제로 한 휴양지 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-nature.jpg",
+                    "alt": "폭포가 보이는 자연 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_stay-banner.jpg",
+                    "alt": "여행 풍경 예시 사진"
                 }
             ]
         },
@@ -186,6 +242,14 @@
                 {
                     "src": "../res/images/12_theme-resort.jpg",
                     "alt": "바닷가 여행을 주제로 한 휴양지 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-nature.jpg",
+                    "alt": "폭포가 보이는 자연 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_stay-banner.jpg",
+                    "alt": "여행 풍경 예시 사진"
                 }
             ]
         }
@@ -196,7 +260,7 @@
             "name": "합천국밥집",
             "address": "남구 용호로 235",
             "category": "돼지국밥",
-            "rating": null,
+            "rating": 4.2,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"
@@ -207,7 +271,7 @@
             "name": "해목 해운대점",
             "address": "해운대구 구남로24번길 8",
             "category": "일본식 장어덮밥",
-            "rating": null,
+            "rating": 4.5,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"
@@ -218,7 +282,7 @@
             "name": "정짓간",
             "address": "사하구 비봉로 6",
             "category": "돼지국밥",
-            "rating": null,
+            "rating": 3.9,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"
@@ -229,7 +293,7 @@
             "name": "부다면옥",
             "address": "해운대구 중동1로 36, 2층",
             "category": "냉면",
-            "rating": null,
+            "rating": 4.2,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"
@@ -240,7 +304,7 @@
             "name": "나가하마 만게츠",
             "address": "해운대구 우동1로 57",
             "category": "라멘",
-            "rating": null,
+            "rating": 4.3,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"
@@ -251,7 +315,7 @@
             "name": "안목",
             "address": "수영구 광남로22번길 3",
             "category": "돼지국밥",
-            "rating": null,
+            "rating": 4.5,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"
@@ -262,7 +326,7 @@
             "name": "바오하우스",
             "address": "부산진구 서전로38번길 62-9",
             "category": "대만 요리",
-            "rating": null,
+            "rating": 4.3,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"
@@ -273,7 +337,7 @@
             "name": "야키토리 온정",
             "address": "부산진구 동천로108번길 9-7",
             "category": "일본식 닭꼬치",
-            "rating": null,
+            "rating": 4.7,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"

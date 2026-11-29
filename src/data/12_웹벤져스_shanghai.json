@@ -46,6 +46,14 @@
                 {
                     "src": "../res/images/12_theme-shanghai.jpg",
                     "alt": "상하이 루자쭈이의 고층 건물과 강변 풍경"
+                },
+                {
+                    "src": "../res/images/12_theme-history.jpg",
+                    "alt": "전통 거리가 보이는 여행 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-food.jpg",
+                    "alt": "여행 음식 예시 사진"
                 }
             ]
         },
@@ -66,6 +74,14 @@
                 {
                     "src": "../res/images/12_theme-shanghai.jpg",
                     "alt": "상하이 루자쭈이의 고층 건물과 강변 풍경"
+                },
+                {
+                    "src": "../res/images/12_theme-history.jpg",
+                    "alt": "전통 거리가 보이는 여행 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-food.jpg",
+                    "alt": "여행 음식 예시 사진"
                 }
             ]
         },
@@ -86,6 +102,14 @@
                 {
                     "src": "../res/images/12_theme-shanghai.jpg",
                     "alt": "상하이 루자쭈이의 고층 건물과 강변 풍경"
+                },
+                {
+                    "src": "../res/images/12_theme-history.jpg",
+                    "alt": "전통 거리가 보이는 여행 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-food.jpg",
+                    "alt": "여행 음식 예시 사진"
                 }
             ]
         },
@@ -106,6 +130,14 @@
                 {
                     "src": "../res/images/12_theme-shanghai.jpg",
                     "alt": "상하이 루자쭈이의 고층 건물과 강변 풍경"
+                },
+                {
+                    "src": "../res/images/12_theme-history.jpg",
+                    "alt": "전통 거리가 보이는 여행 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-food.jpg",
+                    "alt": "여행 음식 예시 사진"
                 }
             ]
         },
@@ -126,6 +158,14 @@
                 {
                     "src": "../res/images/12_theme-shanghai.jpg",
                     "alt": "상하이 루자쭈이의 고층 건물과 강변 풍경"
+                },
+                {
+                    "src": "../res/images/12_theme-history.jpg",
+                    "alt": "전통 거리가 보이는 여행 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-food.jpg",
+                    "alt": "여행 음식 예시 사진"
                 }
             ]
         },
@@ -146,6 +186,14 @@
                 {
                     "src": "../res/images/12_theme-shanghai.jpg",
                     "alt": "상하이 루자쭈이의 고층 건물과 강변 풍경"
+                },
+                {
+                    "src": "../res/images/12_theme-history.jpg",
+                    "alt": "전통 거리가 보이는 여행 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-food.jpg",
+                    "alt": "여행 음식 예시 사진"
                 }
             ]
         },
@@ -166,6 +214,14 @@
                 {
                     "src": "../res/images/12_theme-shanghai.jpg",
                     "alt": "상하이 루자쭈이의 고층 건물과 강변 풍경"
+                },
+                {
+                    "src": "../res/images/12_theme-history.jpg",
+                    "alt": "전통 거리가 보이는 여행 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-food.jpg",
+                    "alt": "여행 음식 예시 사진"
                 }
             ]
         },
@@ -186,6 +242,14 @@
                 {
                     "src": "../res/images/12_theme-shanghai.jpg",
                     "alt": "상하이 루자쭈이의 고층 건물과 강변 풍경"
+                },
+                {
+                    "src": "../res/images/12_theme-history.jpg",
+                    "alt": "전통 거리가 보이는 여행 풍경 예시 사진"
+                },
+                {
+                    "src": "../res/images/12_theme-food.jpg",
+                    "alt": "여행 음식 예시 사진"
                 }
             ]
         }
@@ -193,54 +257,54 @@
     "restaurantsSubtitle": "상하이에서 만나는 지역 음식과 식당",
     "restaurants": [
         {
-            "name": "난샹만터우뎬",
-            "address": "황푸구 위위안루 85",
-            "category": "샤오룽바오",
-            "rating": null,
+            "name": "가가탕포",
+            "address": "90 Huanghe Rd, People's Square, Huangpu, Shanghai, 중국 200003",
+            "category": "샤오롱바오 전문점",
+            "rating": 4.3,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"
             },
-            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shanghai%20Nanxiang%20Steamed%20Bun"
+            "mapUrl": "https://www.google.com/maps?sca_esv=0d892e1434e780cc&mstk=AUtExfBW5wYQHeWhtq_cz2ctrPpiARsJjDlEN0GS587o3FkpqnePv2FZD7yZwtMaugt5ft1OwLPKBcYrApQEo6i35z6Tv78RRhGQN-rs4ZnMugce5wgqB36wbIOzz_HkpcxtIDo&hl=ko&pvq=CgsvZy8xdGZwczg3YkoX7KSR6rWtIOyDge2VmOydtCDrp5vsp5GAAQGQAQE&fvr=1&vet=10CAAQoqAOahcKEwiYpPrC3qyYAxUAAAAAHQAAAAAQEw..i&cs=0&um=1&ie=UTF-8&fb=1&gl=kr&sa=X&ftid=0x35b27040493e9b03:0x3ba2cfa22d111016"
         },
         {
-            "name": "다후춘 쓰촨중루점",
-            "address": "황푸구 쓰촨중루 136",
-            "category": "성젠바오",
-            "rating": null,
+            "name": "라이라이샤로룽",
+            "address": "504 Tianjin Rd, Huangpu, Shanghai, 중국 200001",
+            "category": "미슐랭",
+            "rating": 4.4,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"
             },
-            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shanghai%20Da%20Hu%20Chun%20136%20Middle%20Sichuan%20Road"
+            "mapUrl": "https://www.google.com/maps/place/Lailai+Snack+Dumpling/@31.236185,121.477313,17z/data=!3m1!4b1!4m6!3m5!1s0x35b270437e671819:0xf00d9ac32faaaa18!8m2!3d31.236185!4d121.477313!16s%2Fg%2F1tcw_jdr?hl=ko&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
         },
         {
-            "name": "란신 진셴루점",
-            "address": "황푸구 진셴루 130",
+            "name": "라오라오",
+            "address": "399 Jiujiang Rd, Huangpu, Shanghai, 중국 200002",
             "category": "상하이 가정식",
-            "rating": null,
+            "rating": 4.0,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"
             },
-            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shanghai%20Lan%20Xin%20130%20Jinxian%20Road"
+            "mapUrl": "https://www.google.com/maps/place/Shanghai+Grandmother+Restaurant/@31.23578,121.48247,17z/data=!3m1!4b1!4m6!3m5!1s0x35b27058f99c8c2b:0xca9901ec7b9e5536!8m2!3d31.23578!4d121.48247!16s%2Fg%2F1whdgbr0?hl=ko&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
         },
         {
-            "name": "라이라이 샤오룽",
-            "address": "황푸구 톈진루 506",
-            "category": "딤섬",
-            "rating": null,
+            "name": "예상하이",
+            "address": "338 South Huangpi Rd, Xintiandi, Huangpu, Shanghai, 중국",
+            "category": "베이징덕 전문점",
+            "rating": 3.7,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"
             },
-            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shanghai%20Qiao%20Ai%20Lai%20Lai%20Xiao%20Long%20506%20Tianjin%20Road"
+            "mapUrl": "https://www.google.com/maps/place/Ye+Shanghai/@31.220884,121.475273,17z/data=!3m1!4b1!4m6!3m5!1s0x35b27071e5ce0521:0x6ed4d2cc615a7787!8m2!3d31.220884!4d121.475273!16s%2Fg%2F1tflp_yp?hl=ko&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
         },
         {
             "name": "춘",
-            "address": "황푸구 진셴루 124",
+            "address": "124 Jinxian Rd, Huangpu, Shanghai, 중국 200041",
             "category": "상하이 요리",
-            "rating": null,
+            "rating": 3.9,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"
@@ -249,9 +313,9 @@
         },
         {
             "name": "마오룽",
-            "address": "황푸구 진셴루 134",
+            "address": "134 Jinxian Rd, Lu Wan Qu, Shanghai, 중국 200041",
             "category": "상하이 요리",
-            "rating": null,
+            "rating": 3.0,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"
@@ -260,9 +324,9 @@
         },
         {
             "name": "폴뤽스",
-            "address": "황푸구 타이창루 181룽 신톈디 베이리 5호",
-            "category": "프랑스 요리",
-            "rating": null,
+            "address": "중국 Shanghai, Huangpu, Taicang Rd, 181弄5号",
+            "category": "카페",
+            "rating": 4.4,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"
@@ -270,10 +334,10 @@
             "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shanghai%20Polux%20Xintiandi"
         },
         {
-            "name": "더 레이크사이드 베지",
-            "address": "쉬후이구 루이핑루 230, 2층",
+            "name": "더 레이크사이드",
+            "address": "중국 CN 上海市 徐汇区 瑞平路 230 230号L2层016/017 邮政编码: 200032",
             "category": "채식 요리",
-            "rating": null,
+            "rating": 5.0,
             "image": {
                 "src": "../res/images/12_theme-food.jpg",
                 "alt": "음식 테마 예시 사진"

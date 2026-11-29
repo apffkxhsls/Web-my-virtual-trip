@@ -1,5 +1,145 @@
 [
     {
+        "id": 6,
+        "title": "상하이 야경 산책",
+        "location": "중국, 상하이",
+        "startDate": "2026-08-21",
+        "endDate": "2026-08-21",
+        "companions": "친구",
+        "coverImage": "../res/images/12_theme-shanghai.jpg",
+        "photos": [
+            "../res/images/12_theme-shanghai.jpg"
+        ],
+        "days": [
+            {
+                "date": "2026-08-21",
+                "weather": "맑음",
+                "mood": 5,
+                "note": "해 질 무렵 와이탄을 걸으며 강 건너 불이 켜지는 모습을 사진에 담았다.",
+                "places": [
+                    {
+                        "name": "와이탄",
+                        "visited": true
+                    }
+                ]
+            }
+        ],
+        "content": "해 질 무렵 와이탄을 걸으며 강 건너 불이 켜지는 모습을 사진에 담았다.\n",
+        "rating": 5,
+        "expense": 186000,
+        "expenses": {
+            "transport": 120000,
+            "food": 48000,
+            "stay": 0,
+            "other": 18000
+        }
+    },
+    {
+        "id": 7,
+        "title": "제주 바다 휴식",
+        "location": "대한민국, 제주",
+        "startDate": "2026-08-23",
+        "endDate": "2026-08-23",
+        "companions": "가족",
+        "coverImage": "../res/images/12_theme-resort.jpg",
+        "photos": [
+            "../res/images/12_theme-resort.jpg"
+        ],
+        "days": [
+            {
+                "date": "2026-08-23",
+                "weather": "맑음",
+                "mood": 4,
+                "note": "바닷가를 따라 한참 걷다가 근처 카페에서 잠시 쉬었다.",
+                "places": [
+                    {
+                        "name": "협재 해변",
+                        "visited": true
+                    }
+                ]
+            }
+        ],
+        "content": "바닷가를 따라 한참 걷다가 근처 카페에서 잠시 쉬었다.\n",
+        "rating": 4,
+        "expense": 132000,
+        "expenses": {
+            "transport": 78000,
+            "food": 42000,
+            "stay": 0,
+            "other": 12000
+        }
+    },
+    {
+        "id": 8,
+        "title": "부산 시장 나들이",
+        "location": "대한민국, 부산",
+        "startDate": "2026-09-05",
+        "endDate": "2026-09-05",
+        "companions": "동생",
+        "coverImage": "../res/images/12_theme-food.jpg",
+        "photos": [
+            "../res/images/12_theme-food.jpg"
+        ],
+        "days": [
+            {
+                "date": "2026-09-05",
+                "weather": "흐림",
+                "mood": 5,
+                "note": "시장 골목을 돌며 간식을 나눠 먹고 저녁에는 광안리까지 걸었다.",
+                "places": [
+                    {
+                        "name": "부평깡통시장",
+                        "visited": true
+                    }
+                ]
+            }
+        ],
+        "content": "시장 골목을 돌며 간식을 나눠 먹고 저녁에는 광안리까지 걸었다.\n",
+        "rating": 5,
+        "expense": 103000,
+        "expenses": {
+            "transport": 36000,
+            "food": 52000,
+            "stay": 0,
+            "other": 15000
+        }
+    },
+    {
+        "id": 9,
+        "title": "가을 속초 당일치기",
+        "location": "대한민국, 속초",
+        "startDate": "2026-09-19",
+        "endDate": "2026-09-19",
+        "companions": "혼자",
+        "coverImage": "../res/images/12_theme-nature.jpg",
+        "photos": [
+            "../res/images/12_theme-nature.jpg"
+        ],
+        "days": [
+            {
+                "date": "2026-09-19",
+                "weather": "비",
+                "mood": 4,
+                "note": "가벼운 비가 내려 호숫가를 천천히 걸었다. 돌아오는 길에 따뜻한 국수를 먹었다.",
+                "places": [
+                    {
+                        "name": "영랑호",
+                        "visited": true
+                    }
+                ]
+            }
+        ],
+        "content": "가벼운 비가 내려 호숫가를 천천히 걸었다. 돌아오는 길에 따뜻한 국수를 먹었다.\n",
+        "rating": 4,
+        "expense": 75000,
+        "expenses": {
+            "transport": 39000,
+            "food": 28000,
+            "stay": 0,
+            "other": 8000
+        }
+    },
+    {
         "id": 1,
         "title": "봄날의 교토 여행",
         "location": "일본, 교토",
@@ -440,146 +580,6 @@
             "food": 112000,
             "stay": 200000,
             "other": 80000
-        }
-    },
-    {
-        "id": 6,
-        "title": "상하이 야경 산책",
-        "location": "중국, 상하이",
-        "startDate": "2026-08-21",
-        "endDate": "2026-08-21",
-        "companions": "친구",
-        "coverImage": "../res/images/12_theme-shanghai.jpg",
-        "photos": [
-            "../res/images/12_theme-shanghai.jpg"
-        ],
-        "days": [
-            {
-                "date": "2026-08-21",
-                "weather": "맑음",
-                "mood": 5,
-                "note": "해 질 무렵 와이탄을 걸으며 강 건너 불이 켜지는 모습을 사진에 담았다.",
-                "places": [
-                    {
-                        "name": "와이탄",
-                        "visited": true
-                    }
-                ]
-            }
-        ],
-        "content": "해 질 무렵 와이탄을 걸으며 강 건너 불이 켜지는 모습을 사진에 담았다.\n",
-        "rating": 5,
-        "expense": 186000,
-        "expenses": {
-            "transport": 120000,
-            "food": 48000,
-            "stay": 0,
-            "other": 18000
-        }
-    },
-    {
-        "id": 7,
-        "title": "제주 바다 휴식",
-        "location": "대한민국, 제주",
-        "startDate": "2026-08-23",
-        "endDate": "2026-08-23",
-        "companions": "가족",
-        "coverImage": "../res/images/12_theme-resort.jpg",
-        "photos": [
-            "../res/images/12_theme-resort.jpg"
-        ],
-        "days": [
-            {
-                "date": "2026-08-23",
-                "weather": "맑음",
-                "mood": 4,
-                "note": "바닷가를 따라 한참 걷다가 근처 카페에서 잠시 쉬었다.",
-                "places": [
-                    {
-                        "name": "협재 해변",
-                        "visited": true
-                    }
-                ]
-            }
-        ],
-        "content": "바닷가를 따라 한참 걷다가 근처 카페에서 잠시 쉬었다.\n",
-        "rating": 4,
-        "expense": 132000,
-        "expenses": {
-            "transport": 78000,
-            "food": 42000,
-            "stay": 0,
-            "other": 12000
-        }
-    },
-    {
-        "id": 8,
-        "title": "부산 시장 나들이",
-        "location": "대한민국, 부산",
-        "startDate": "2026-09-05",
-        "endDate": "2026-09-05",
-        "companions": "동생",
-        "coverImage": "../res/images/12_theme-food.jpg",
-        "photos": [
-            "../res/images/12_theme-food.jpg"
-        ],
-        "days": [
-            {
-                "date": "2026-09-05",
-                "weather": "흐림",
-                "mood": 5,
-                "note": "시장 골목을 돌며 간식을 나눠 먹고 저녁에는 광안리까지 걸었다.",
-                "places": [
-                    {
-                        "name": "부평깡통시장",
-                        "visited": true
-                    }
-                ]
-            }
-        ],
-        "content": "시장 골목을 돌며 간식을 나눠 먹고 저녁에는 광안리까지 걸었다.\n",
-        "rating": 5,
-        "expense": 103000,
-        "expenses": {
-            "transport": 36000,
-            "food": 52000,
-            "stay": 0,
-            "other": 15000
-        }
-    },
-    {
-        "id": 9,
-        "title": "가을 속초 당일치기",
-        "location": "대한민국, 속초",
-        "startDate": "2026-09-19",
-        "endDate": "2026-09-19",
-        "companions": "혼자",
-        "coverImage": "../res/images/12_theme-nature.jpg",
-        "photos": [
-            "../res/images/12_theme-nature.jpg"
-        ],
-        "days": [
-            {
-                "date": "2026-09-19",
-                "weather": "비",
-                "mood": 4,
-                "note": "가벼운 비가 내려 호숫가를 천천히 걸었다. 돌아오는 길에 따뜻한 국수를 먹었다.",
-                "places": [
-                    {
-                        "name": "영랑호",
-                        "visited": true
-                    }
-                ]
-            }
-        ],
-        "content": "가벼운 비가 내려 호숫가를 천천히 걸었다. 돌아오는 길에 따뜻한 국수를 먹었다.\n",
-        "rating": 4,
-        "expense": 75000,
-        "expenses": {
-            "transport": 39000,
-            "food": 28000,
-            "stay": 0,
-            "other": 8000
         }
     }
 ]

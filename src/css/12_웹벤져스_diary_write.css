@@ -126,7 +126,6 @@
 
 .diary-editor input, .diary-editor select, .diary-editor textarea {
     display: block;
-    box-sizing: border-box;
     width: 100%;
     min-width: 0;
     padding: 10px;
@@ -193,6 +192,16 @@
     color: #ffffff;
 }
 
+#editor-close:hover, #editor-close:active {
+    background-color: #ebebeb;
+}
+
+#editor-save:hover, #editor-save:active,
+#apply-photos:hover, #apply-photos:active {
+    border-color: #24594f;
+    background-color: #24594f;
+}
+
 .editor-rating {
     margin-top: 6px;
 }
@@ -211,6 +220,7 @@
 }
 
 .editor-day-tabs {
+    margin-top: 50px;
     margin-bottom: 10px;
 }
 
@@ -219,8 +229,8 @@
 }
 
 .diary-editor .editor-day-current {
-    border-color: #24594f;
-    background-color: #24594f;
+    border-color: #337768;
+    background-color: #337768;
     color: #ffffff;
 }
 
@@ -317,6 +327,10 @@
 
 .editor-trip-card {
     margin: 12px 0 28px;
+}
+
+.editor-columns + .editor-trip-card {
+    margin-top: 32px;
 }
 
 .editor-expenses {
@@ -445,7 +459,6 @@
 }
 
 #photo-options button {
-    box-sizing: border-box;
     width: 31%;
     margin: 0 2% 10px 0;
     padding: 0;
@@ -469,6 +482,7 @@
 #apply-photos {
     display: block;
     margin: 8px 0 0 auto;
-    background-color: #24594f;
+    border-color: #337768;
+    background-color: #337768;
     color: white;
 }

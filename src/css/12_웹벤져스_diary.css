@@ -22,7 +22,7 @@ a {
     border-radius: 15px;
 }
 
-.banner-background, .banner-glass, .banner-tint, .side-shade, .feature-image {
+.banner-background, .banner-glass, .banner-tint, .side-shade, .feature-photos, .feature-image {
     position: absolute;
     top: 0;
     left: 0;
@@ -119,9 +119,23 @@ a {
     background-color: #b1bfb6;
 }
 
+.feature-photos {
+    z-index: 0;
+}
+
 .feature-image {
     border-radius: 40px;
     background-color: #b1bfb6;
+}
+
+.feature-image.slide-next {
+    z-index: 1;
+    opacity: 0;
+}
+
+.feature-image.slide-next.slide-visible {
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
 }
 
 .feature-copy {
@@ -171,6 +185,8 @@ a {
 
 .play-button.is-playing .pause-icon {
     display: block;
+    position: relative;
+    top: -2px;
     color: #ffffff;
     font-size: 26px;
 }
@@ -179,8 +195,8 @@ a {
     opacity: 0.5;
 }
 
-.play-button:active {
-    background-color: rgba(70, 85, 77, 0.85);
+.play-button:hover, .play-button:active {
+    background-color: #ebebeb;
 }
 
 .banner-controls {
@@ -289,6 +305,7 @@ a {
 }
 
 .story-link {
+    position: relative;
     display: flex;
     align-items: center;
     width: 100%;
@@ -320,23 +337,23 @@ a {
     line-height: 1.5;
 }
 
-.info-row {
+.story-info .info-row {
     display: flex;
     align-items: center;
     min-width: 0;
     font-size: 14px;
     line-height: 1.5;
-    margin-bottom: 8px;
+    margin-bottom: 3px;
 }
 
-.info-row:last-child {
+.story-info .info-row:last-child {
     margin-bottom: 0;
 }
 
 .info-icon {
-    width: 18px;
-    min-width: 18px;
-    height: 18px;
+    width: 16px;
+    min-width: 16px;
+    height: 16px;
     margin-right: 8px;
 }
 
@@ -346,8 +363,8 @@ a {
 }
 
 .story-rating img {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
 }
 
 .stories h2, .stories h3, .stories .section-header p {
@@ -376,11 +393,11 @@ a {
     text-decoration: underline;
 }
 
-.story-card:hover, .play-button:hover {
+.story-card:hover {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-.story-link:active, .add-story:active {
+.add-story:active {
     color: #24594f;
     background-color: #d3ded7;
 }
@@ -490,9 +507,10 @@ a {
     justify-content: center;
     width: 56px;
     height: 56px;
-    border: 2px solid #378476;
+    border: 2px solid #337768;
     border-radius: 50%;
-    background-color: #378476;
+    background-color: #337768;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
 }
 
 .write-button:hover, .write-button:active {

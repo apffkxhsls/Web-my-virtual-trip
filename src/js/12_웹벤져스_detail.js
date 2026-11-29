@@ -87,16 +87,14 @@ function showPlacePhoto(index) {
 
 function preparePlaceGallery() {
     const images = selectedPlace.images;
-    let display = "none";
-    if (images.length > 1) {
-        display = "flex";
-    }
+    const thumbnailCount = images.length > 1 ? images.length : 0;
+    const display = thumbnailCount > 0 ? "flex" : "none";
     previousPhotoButton.style.display = display;
     nextPhotoButton.style.display = display;
     thumbnailList.style.display = display;
 
     thumbnailList.innerHTML = "";
-    for (let i = 0; i < images.length && images.length > 1; i++) {
+    for (let i = 0; i < thumbnailCount; i++) {
         const button = document.createElement("button");
         button.setAttribute("type", "button");
         button.setAttribute("title", "사진 " + (i + 1));
@@ -192,12 +190,9 @@ function setupMoreButton(buttonId, cardSelector) {
     button.addEventListener("click", function () {
         expanded = !expanded;
 
+        const display = expanded ? "flex" : "none";
         for (let i = initialCardCount; i < cards.length; i++) {
-            if (expanded) {
-                cards[i].style.display = "flex";
-            } else {
-                cards[i].style.display = "none";
-            }
+            cards[i].style.display = display;
         }
 
         if (expanded) {
@@ -279,11 +274,13 @@ function showRestaurants(restaurants) {
         if (restaurant.rating === null) {
             card.querySelector(".rating").remove();
         } else {
-            card.querySelector(".rating-value").innerText = restaurant.rating;
+            const rating = restaurant.rating;
+            const ratingText = rating % 1 === 0 ? rating + ".0" : rating;
+            card.querySelector(".rating-value").innerText = ratingText;
             const rows = card.querySelectorAll(".star-row");
             addRatingStars(rows[0], "12_ic_star_empty.svg");
             addRatingStars(rows[1], "12_ic_star.svg");
-            card.querySelector(".star-filled").style.width = restaurant.rating * 20 + "%";
+            card.querySelector(".star-filled").style.width = rating * 20 + "%";
         }
         setPhoto(card.querySelector(".restaurant-photo"), restaurant.image);
         list.appendChild(card);
