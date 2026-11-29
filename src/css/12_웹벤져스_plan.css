@@ -613,130 +613,112 @@ main {
 .hover-card:hover {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
-/* 계획 보기 창 */
-.view-plan-button {
-    padding: 15px 35px;
-    margin-right: 10px;
-    border: 1px solid #337768;
-    border-radius: 7px;
-    background-color: white;
-    color: #337768;
-    font-size: 17px;
-    font-weight: bold;
-}
-
-.view-plan-button:hover {
-    background-color: #EAF5F0;
-}
-
-.plan-modal {
+/* 정리된 계획 화면 */
+.plan-view {
     display: none;
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 200;
-    align-items: center;
-    justify-content: center;
-    background-color: rgba(0, 0, 0, 0.5);
-}
-
-.plan-modal-box {
     position: relative;
-    width: 720px;
-    max-height: 85%;
-    overflow-y: auto;
-    padding: 36px 40px;
+    padding: 35px;
     background-color: white;
+    border: 1px solid #EEEEEE;
     border-radius: 14px;
     box-sizing: border-box;
 }
 
-.plan-modal-close {
+.view-actions {
     position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 32px;
-    height: 32px;
-    padding: 8px;
-    border: none;
-    border-radius: 50%;
-    background-color: #337768;
+    top: 35px;
+    right: 35px;
 }
 
-.plan-modal-close img {
-    display: block;
-    width: 100%;
-    height: 100%;
+.edit-plan-button {
+    margin-right: 6px;
+    padding: 9px 20px;
+    border: 1px solid #337768;
+    border-radius: 7px;
+    background-color: white;
+    color: #337768;
+    font-size: 15px;
+    font-weight: bold;
 }
 
-.modal-title {
+.edit-plan-button:hover {
+    background-color: #EAF5F0;
+}
+
+.view-actions .delete-plan-button {
+    margin-left: 0;
+    padding: 9px 20px;
+    color: #C05050;
+    font-size: 15px;
+}
+
+.view-title {
+    padding-right: 170px;
     margin: 0 0 8px;
     font-size: 26px;
 }
 
-.modal-summary {
+.view-summary {
     margin: 0 0 26px;
     color: #337768;
     font-size: 16px;
     font-weight: bold;
 }
 
-.modal-heading {
-    margin: 26px 0 12px;
+.plan-view .view-heading {
+    margin: 55px 0 18px;
     padding-bottom: 8px;
     border-bottom: 2px solid #C3E4D9;
     font-size: 18px;
 }
 
-.modal-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
+.view-days .day-section {
+    margin-bottom: 25px;
 }
 
-.modal-table td {
-    padding: 9px 8px;
-    border-bottom: 1px solid #EEEEEE;
-    vertical-align: top;
-}
-
-.modal-table .modal-day {
-    width: 110px;
+.view-date {
     color: #337768;
+    font-size: 15px;
     font-weight: bold;
 }
 
-.modal-memo {
+.view-schedule td {
+    font-size: 15px;
+}
+
+.view-schedule th:nth-child(3) {
+    width: 53%;
+}
+
+.view-memo {
     color: gray;
 }
 
-.modal-budget p {
+.view-budget p {
     margin: 0 0 8px;
     font-size: 15px;
 }
 
-.modal-budget-fill {
+.view-budget-fill {
     width: 0%;
     height: 100%;
     background-color: #69A998;
     border-radius: 10px;
 }
 
-.modal-budget .modal-budget-remain {
+.view-budget .view-budget-remain {
     margin-top: 8px;
     color: #337768;
     font-weight: bold;
 }
 
-.modal-check-count {
+.view-check-count {
     margin: 0 0 8px;
     font-size: 15px;
     font-weight: bold;
 }
 
-.modal-check-list {
+.view-check-list {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -744,35 +726,20 @@ main {
     line-height: 1.8;
 }
 
-.modal-check-list label {
+.view-check-list label {
     display: flex;
     align-items: center;
 }
 
-.modal-check-list span {
+.view-check-list span {
     margin-left: 8px;
 }
 
-.modal-check-list .modal-checked {
+.view-check-list .view-checked {
     color: gray;
 }
 
-.save-area .save-button,
-.save-area .view-plan-button,
-.save-area .delete-plan-button {
+.save-area .save-button {
     padding: 13px 28px;
     font-size: 16px;
-}
-
-.save-area .view-plan-button {
-    margin-right: 6px;
-}
-
-.save-area .delete-plan-button {
-    margin-left: 6px;
-    color: #C05050;
-}
-
-.save-area .delete-plan-button:disabled {
-    color: gray;
 }
