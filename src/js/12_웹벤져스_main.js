@@ -113,8 +113,8 @@ function updateCarousel() {
     for (let i = 0; i < totalItems; i++) {
 
         let offset = i - currentIndex;
-        if (offset > half) { 
-            offset = offset - totalItems; //
+        if (offset > half) {
+            offset = offset - totalItems; 
         }
         if (offset < -half) {
             offset = offset + totalItems;

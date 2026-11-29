@@ -103,6 +103,7 @@ function showResults(data) {
         return true;
     });
 
+    resultDesc.innerText = `조건에 맞는 여행지 ${results.length}곳을 찾았어요.`;
 
     if (results.length === 0) {
         resultList.innerHTML = '<p class="empty-msg">선택하신 조건에 맞는 여행지가 없어요. 다른 조건으로 검색해 보세요.</p>';

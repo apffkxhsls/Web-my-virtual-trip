@@ -49,10 +49,11 @@ body {
     flex-grow: 1;
     flex-direction: column;
     align-items: center;
+    background: none;
     border: none;
     padding: 0;
     cursor: pointer;
-
+    font-family: "Asta Sans", sans-serif;
 }
 
 .continent-circle {
@@ -98,19 +99,6 @@ body {
     font-weight: 700;
     margin: 0 0 30px;
     line-height: 1.4;
-}
-
-.continent-card {
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    font-family: "Asta Sans", sans-serif;
-}
-
-.continent-card.is-selected .continent-circle {
-    background-color: #C3E4D9;
-    border-color: #337768;
 }
 
 /* 좌우 2단 레이아웃 */
@@ -447,7 +435,7 @@ body {
 .festival-name {
     margin: 0 0 4px;
     font-size: 22px;
-    font-weight: 900;
+    font-weight: 800;
 }
 
 .festival-city {

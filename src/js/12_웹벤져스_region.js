@@ -6,7 +6,6 @@ const cityLists = document.querySelectorAll('.city-card-list');
 const moreButtons = document.querySelectorAll('.more-btn');
 const festivalTitle = document.querySelector('.festival-title');
 const shortcutDescs = document.querySelectorAll('.shortcut-desc');
-const festivalSection = document.querySelector('.festival-section');
 const festivalBox = document.querySelector('.festival-list');
 
 let countryList = [];
@@ -244,7 +243,6 @@ function showFestivals() {
         return;
     }
 
-    festivalSection.style.display = 'block';
     festivalBox.innerHTML = festivals.map(festival => `
         <article class="festival-card">
             <div class="festival-poster">
