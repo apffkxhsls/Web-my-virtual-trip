@@ -13,12 +13,20 @@ if (searchDate !== '') {
     searchMonth = new Date(searchDate).getMonth() + 1;
 }
 
+let regionData;
+
 fetch('../data/12_웹벤져스_region.json')
     .then(response => response.json())
     .then(data => {
-        showOptions(data);
+        regionData = data;
+        return fetch('../data/12_웹벤져스_place.json');
+    })
+    .then(response => response.json())
+    .then(data => {
+        regionData.cityList = data.cityList;
+        showOptions(regionData);
         fillForm();
-        showResults(data);
+        showResults(regionData);
     })
     .catch(error => {
         console.error('에러 발생:', error.message);

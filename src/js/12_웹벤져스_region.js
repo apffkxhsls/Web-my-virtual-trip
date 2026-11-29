@@ -27,8 +27,12 @@ fetch('../data/12_웹벤져스_region.json')
     .then(response => response.json())
     .then(data => {
         countryList = data.countryList;
-        cityList = data.cityList;
         festivalList = data.festivalList;
+        return fetch('../data/12_웹벤져스_place.json');
+    })
+    .then(response => response.json())
+    .then(data => {
+        cityList = data.cityList;
 
         for (let i = 0; i < continentCards.length; i++) {
             continentCards[i].addEventListener('click', selectContinent);
@@ -142,7 +146,7 @@ function showCityList(listBox, moreButton, cities, count) {
                 <img class="favorite-filled" src="../res/icons/12_ic_favorite_filled.svg" alt="좋아요 누른 아이콘">
             </button>
             <a href="${city.link || '#'}">
-                <img class="city-img" src="../res/images/12_theme-history.jpg" alt="${city.name} 사진">
+                <img class="city-img" src="${city.image}" alt="${city.name} 사진">
                 <div class="city-info">
                     <p class="city-name">${city.name}</p>
                     <p class="city-location">${city.country}</p>

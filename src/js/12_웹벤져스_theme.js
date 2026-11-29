@@ -107,12 +107,19 @@ if (savedFavorites !== null) {
     favoritePlaces = JSON.parse(savedFavorites);
 }
 
-fetch("../data/12_웹벤져스_theme.json")
+fetch("../data/12_웹벤져스_place.json")
     .then(response => {
         return response.json();
     })
     .then(result => {
-        showPlaces(result);
+        let themePlaces = [];
+
+        for (let i = 0; i < result.cityList.length; i++) {
+            if (result.cityList[i].theme !== undefined) {
+                themePlaces.push(result.cityList[i]);
+            }
+        }
+        showPlaces(themePlaces);
     })
     .catch(error => {
         console.log("여행지 데이터를 불러오지 못했습니다.", error);
@@ -145,11 +152,17 @@ function showPlaces(places) {
             }
         }
 
+        let country = place.country;
+
+        if (place.themeCountry !== undefined) {
+            country = place.themeCountry;
+        }
+
         let content =
-            '<img src="' + place.image + '" alt="' + place.alt + '">' +
+            '<img src="' + place.themeImage + '" alt="' + place.alt + '">' +
             '<div class="place-info">' +
             '<h3>' + place.name + '</h3>' +
-            '<span class="country">' + place.country + '</span>' +
+            '<span class="country">' + country + '</span>' +
             '<p>' + place.description + '</p>' +
             '</div>';
 

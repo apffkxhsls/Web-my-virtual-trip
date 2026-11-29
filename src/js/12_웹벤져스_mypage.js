@@ -24,59 +24,35 @@ function showTab(index) {
 
 let favoritePlaces = [];
 let places = [];
-let regionCities = [];
 const favoriteList = document.getElementById("favorite-list");
 const favoriteMessage = document.getElementById("favorite-message");
 
-fetch("../data/12_웹벤져스_theme.json")
+fetch("../data/12_웹벤져스_place.json")
     .then(response => {
         return response.json();
     })
     .then(result => {
-        places = result;
-        return fetch("../data/12_웹벤져스_region.json");
-    })
-    .then(response => {
-        return response.json();
-    })
-    .then(result => {
-        regionCities = result.cityList;
+        places = result.cityList;
         showFavorites();
     })
     .catch(error => {
         console.log("여행지 데이터를 불러오지 못했습니다.", error);
-
-        if (places.length > 0) {
-            showFavorites();
-        } else {
-            favoriteMessage.innerText = "여행지 정보를 불러오지 못했습니다. 새로고침해주세요.";
-        }
+        favoriteMessage.innerText = "여행지 정보를 불러오지 못했습니다. 새로고침해주세요.";
     });
 
 function findPlace(id) {
     for (let i = 0; i < places.length; i++) {
         if (places[i].id === id) {
-            return {
-                name: places[i].name,
-                image: places[i].image,
-                alt: places[i].alt,
-                link: places[i].link
-            };
-        }
-    }
-
-    for (let i = 0; i < regionCities.length; i++) {
-        if (regionCities[i].id === id) {
             let link = "";
 
-            if (regionCities[i].link !== undefined) {
-                link = regionCities[i].link;
+            if (places[i].link !== undefined) {
+                link = places[i].link;
             }
 
             return {
-                name: regionCities[i].name,
-                image: "../res/images/12_theme-history.jpg",
-                alt: regionCities[i].name + " 사진",
+                name: places[i].name,
+                image: places[i].image,
+                alt: places[i].name + " 사진",
                 link: link
             };
         }
