@@ -216,7 +216,12 @@ editButton.addEventListener("click", function () {
 
 deleteButton.addEventListener("click", function () {
     if (confirm("여행 기록을 삭제하시겠습니까?")) {
-        deleteDiaryRecord(recordId);
+        try {
+            deleteDiaryRecord(recordId);
+        } catch (error) {
+            alert("여행 기록을 삭제하지 못했습니다. 브라우저 저장소를 확인해 주세요.");
+            return;
+        }
         sessionStorage.removeItem(diaryViewIdKey);
         window.open("12_웹벤져스_diary.html", "_self");
     }

@@ -409,7 +409,18 @@ function saveRecord() {
         }
     }
     const record = buildDiaryRecord();
-    if (!saveDiaryRecord(record, originalRecord)) {
+    let saved;
+    try {
+        saved = saveDiaryRecord(record, originalRecord);
+    } catch (error) {
+        if (error.name === "QuotaExceededError") {
+            alert("브라우저 저장 공간이 부족해 여행 기록을 저장하지 못했습니다.");
+        } else {
+            alert("여행 기록을 저장하지 못했습니다. 브라우저 저장소를 확인해 주세요.");
+        }
+        return;
+    }
+    if (!saved) {
         alert("수정할 여행 기록을 찾을 수 없습니다.");
         return;
     }
@@ -496,13 +507,24 @@ function editorSnapshot() {
 
 let initialEditorSnapshot = editorSnapshot();
 
+function hasUnsavedChanges() {
+    return editorSnapshot() !== initialEditorSnapshot;
+}
+
+window.addEventListener("beforeunload", function (event) {
+    if (hasUnsavedChanges()) {
+        event.preventDefault();
+        event.returnValue = true;
+    }
+});
+
 function confirmLeaving(event, destination) {
     event.preventDefault();
     let leaveMessage = "저장하지 않고 나가시겠습니까?";
     if (editingId) {
         leaveMessage = "변경사항이 사라집니다. 그래도 나가시겠습니까?";
     }
-    if (editorSnapshot() === initialEditorSnapshot || confirm(leaveMessage)) {
+    if (!hasUnsavedChanges() || confirm(leaveMessage)) {
         leaveEditor(destination);
     }
 }
@@ -530,6 +552,7 @@ function leaveEditor(destination) {
     renderCover();
     showTripRating();
     showDateTabs();
+    initialEditorSnapshot = editorSnapshot();
     window.open(destination || diaryPage, "_self");
 }
 

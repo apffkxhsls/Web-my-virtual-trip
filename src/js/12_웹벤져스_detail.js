@@ -4,13 +4,12 @@ setupPhotoLightbox(aboutPhotos, document.getElementById("about-lightbox"));
 const favoriteStorageKey = "mvt_favorite_places";
 
 function loadFavoritePlaceIds() {
-    const savedFavorites = localStorage.getItem(favoriteStorageKey);
-
-    if (savedFavorites === null) {
+    try {
+        const savedFavorites = JSON.parse(localStorage.getItem(favoriteStorageKey));
+        return Array.isArray(savedFavorites) ? savedFavorites : [];
+    } catch (error) {
         return [];
     }
-
-    return JSON.parse(savedFavorites);
 }
 
 function isFavoritePlace(favoritePlaceIds, placeId) {
@@ -50,7 +49,12 @@ function toggleFavoritePlace(placeId) {
         updatedFavorites.push(placeId);
     }
 
-    localStorage.setItem(favoriteStorageKey, JSON.stringify(updatedFavorites));
+    try {
+        localStorage.setItem(favoriteStorageKey, JSON.stringify(updatedFavorites));
+    } catch (error) {
+        alert("찜 상태를 변경하지 못했습니다. 브라우저 저장소를 확인해 주세요.");
+        return null;
+    }
     showFavoriteIcon(document.getElementById("favorite-" + placeId), !wasSaved);
     return !wasSaved;
 }
@@ -144,7 +148,10 @@ function closePlaceModal() {
 }
 
 modalFavorite.addEventListener("click", function () {
-    showFavoriteIcon(modalFavorite, toggleFavoritePlace(selectedPlace.id));
+    const saved = toggleFavoritePlace(selectedPlace.id);
+    if (saved !== null) {
+        showFavoriteIcon(modalFavorite, saved);
+    }
 });
 
 previousPhotoButton.addEventListener("click", function () {
@@ -274,7 +281,7 @@ function showRestaurants(restaurants) {
         if (restaurant.rating === null) {
             card.querySelector(".rating").remove();
         } else {
-            const rating = restaurant.rating;
+            const rating = parseFloat(restaurant.rating);
             const ratingText = rating % 1 === 0 ? rating + ".0" : rating;
             card.querySelector(".rating-value").innerText = ratingText;
             const rows = card.querySelectorAll(".star-row");

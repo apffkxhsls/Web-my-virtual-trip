@@ -49,10 +49,11 @@ function migrateDiaryChanges(samples) {
 
     const library = localStorage.getItem("mvt_diary_library");
     const previous = localStorage.getItem("mvt_diary_records");
+    if (library === null && previous === null) {
+        return changes;
+    }
     if (library === null) {
-        if (previous !== null) {
-            changes.records = JSON.parse(previous);
-        }
+        changes.records = JSON.parse(previous);
     } else {
         const records = JSON.parse(library);
         const savedDefaults = localStorage.getItem("mvt_diary_sample_companions");
