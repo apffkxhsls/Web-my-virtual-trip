@@ -535,8 +535,12 @@ function getViewCost(value) {
 function showPlanView(plan) {
     planViewContent.innerHTML =
         '<h2 class="view-title"></h2>' +
-        '<p class="view-summary"></p>' +
-        '<h3 class="view-heading">여행 일정</h3>' +
+        '<div class="view-summary">' +
+        '<p><img src="../res/icons/12_ic_location_filled.svg" alt="여행 국가"><span class="view-region"></span></p>' +
+        '<p><img src="../res/icons/12_ic_calendar.svg" alt="여행 날짜"><span class="view-period"></span></p>' +
+        '<p><img src="../res/icons/12_ic_personnel.svg" alt="여행 인원"><span class="view-travelers"></span></p>' +
+        '</div>' +
+        '<h3 class="view-heading first-heading">여행 일정</h3>' +
         '<div class="view-days"></div>' +
         '<h3 class="view-heading">예상 지출</h3>' +
         '<div class="view-budget">' +
@@ -549,9 +553,10 @@ function showPlanView(plan) {
         '<ul class="view-check-list"></ul>';
 
     planViewContent.querySelector(".view-title").innerText = getViewText(plan.title);
-    planViewContent.querySelector(".view-summary").innerText =
-        getViewText(plan.region) + " · " + getViewText(plan.startDate) + " ~ " +
-        getViewText(plan.endDate) + " · " + getViewText(plan.travelers) + "명";
+    planViewContent.querySelector(".view-region").innerText = getViewText(plan.region);
+    planViewContent.querySelector(".view-period").innerText =
+        getViewText(plan.startDate) + " ~ " + getViewText(plan.endDate);
+    planViewContent.querySelector(".view-travelers").innerText = getViewText(plan.travelers) + "명";
 
     let viewDays = planViewContent.querySelector(".view-days");
     for (let i = 0; i < plan.days.length; i++) {

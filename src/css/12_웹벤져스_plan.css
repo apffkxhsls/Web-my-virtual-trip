@@ -654,15 +654,28 @@ main {
 
 .view-title {
     padding-right: 170px;
-    margin: 0 0 8px;
+    margin: 0 0 14px;
     font-size: 26px;
 }
 
 .view-summary {
+    display: flex;
     margin: 0 0 26px;
     color: #337768;
     font-size: 16px;
     font-weight: bold;
+}
+
+.view-summary p {
+    display: flex;
+    align-items: center;
+    margin: 0 18px 0 0;
+}
+
+.view-summary img {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
 }
 
 .plan-view .view-heading {
@@ -670,6 +683,10 @@ main {
     padding-bottom: 8px;
     border-bottom: 2px solid #C3E4D9;
     font-size: 18px;
+}
+
+.plan-view .first-heading {
+    margin-top: 38px;
 }
 
 .view-days .day-section {
