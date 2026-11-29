@@ -6,6 +6,12 @@ body {
     margin: 0;
 }
 
+.error-msg {
+    margin: 0;
+    padding: 0 7px;
+    font-size: 16px;
+}
+
 /* ==== 지역 페이지 제목 ==== */
 .region-heading {
     max-width: 1200px;

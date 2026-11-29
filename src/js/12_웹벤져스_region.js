@@ -60,6 +60,13 @@ fetch('../data/12_웹벤져스_region.json')
     })
     .catch(error => {
         console.error('에러 발생:', error.message);
+
+        const errorMsg = '<p class="error-msg">여행지 정보를 불러오지 못했습니다. 새로고침해주세요.</p>';
+        cityLists[0].innerHTML = errorMsg;
+        cityLists[1].innerHTML = errorMsg;
+        festivalBox.innerHTML = errorMsg;
+        moreButtons[0].style.display = 'none';
+        moreButtons[1].style.display = 'none';
     });
 
 function selectContinent() {

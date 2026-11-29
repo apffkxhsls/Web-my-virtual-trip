@@ -62,6 +62,15 @@ fetch('../data/12_웹벤져스_main.json')
     })
     .catch(error => {
         console.error('에러 발생:', error.message);
+        const errorMsg = '<p class="error-msg">여행지 정보를 불러오지 못했습니다. 새로고침해주세요.</p>';
+        const errorMsgstay = '<p class="error-msg">숙소 정보를 불러오지 못했습니다. 새로고침해주세요.</p>';
+        regionList.innerHTML = errorMsg;
+        themeList.innerHTML = errorMsg;
+        stayList.innerHTML = errorMsgstay;
+
+        regionList.style.height = 'auto';
+        document.getElementById('prevBtn').style.display = 'none';
+        document.getElementById('nextBtn').style.display = 'none';
     });
 
 // 지금 떠나기 좋은 여행지 섹션 캐러셀

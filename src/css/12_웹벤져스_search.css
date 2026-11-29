@@ -6,6 +6,12 @@ body {
     margin: 0;
 }
 
+.error-msg {
+    margin: 0;
+    padding: 0 7px;
+    font-size: 16px;
+}
+
 /* ===== 맞춤형 여행지 추천 섹션 ===== */
 .research-section {
     max-width: 1200px;
@@ -14,7 +20,7 @@ body {
 
 .result-section {
     max-width: 1200px;
-    margin: 60px auto;
+    margin: 40px auto 60px;
 }
 
 /* ==== 검색 결과 페이지 제목 ==== */

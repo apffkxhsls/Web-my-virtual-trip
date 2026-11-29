@@ -2,6 +2,7 @@ const placeSelect = document.getElementById('research-place');
 const dateInput = document.getElementById('research-date');
 const themeSelect = document.getElementById('research-theme');
 const researchForm = document.querySelector('.research');
+const resultDesc = document.querySelector('.result-desc');
 const resultList = document.querySelector('.result-cardlist');
 
 const searchPlace = sessionStorage.getItem('searchPlace') || '';
@@ -30,6 +31,8 @@ fetch('../data/12_웹벤져스_region.json')
     })
     .catch(error => {
         console.error('에러 발생:', error.message);
+        resultDesc.innerText = '';
+        resultList.innerHTML = '<p class="error-msg">여행지 정보를 불러오지 못했습니다. 새로고침해주세요.</p>';
     });
 
 researchForm.addEventListener('submit', (event) => {
